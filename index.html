@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Once Upon a Time in America • 1984</title>
+
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f3d474;
+            --bg-dark: #090a0c;
+            --bg-panel: #121418;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e2dfd7;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .navbar-brand, .cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .editorial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .text-gold {
+            color: var(--gold) !important;
+        }
+
+        /* გამჭვირვალე ნავბარი */
+        .navbar {
+            background: rgba(9, 10, 12, 0.78);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link {
+            color: #d6d3cb !important;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 4px;
+            left: 50%;
+            background-color: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 70%;
+        }
+
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        /* სრულეკრანიანი ფოტო-ქავერი (Hero Cover) */
+        .hero-cover {
+            position: relative;
+            min-height: 92vh;
+            background: 
+                linear-gradient(to top, var(--bg-dark) 5%, rgba(9, 10, 12, 0.45) 50%, rgba(9, 10, 12, 0.75) 100%),
+                radial-gradient(circle at center, transparent 20%, rgba(9, 10, 12, 0.85) 100%),
+                url('images.film.jpg') center center / cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* კინოკამერის კუთხის ჩარჩოები ქავერზე */
+        .viewfinder-box {
+            position: relative;
+            padding: 3rem 2rem;
+            max-width: 850px;
+        }
+
+        .viewfinder-box::before, .viewfinder-box::after {
+            content: '';
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            border-color: var(--gold);
+            border-style: solid;
+            opacity: 0.7;
+        }
+
+        .viewfinder-box::before {
+            top: 0;
+            left: 0;
+            border-width: 2px 0 0 2px;
+        }
+
+        .viewfinder-box::after {
+            bottom: 0;
+            right: 0;
+            border-width: 0 2px 2px 0;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 5vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: #090a0c;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-outline-gold {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1.5px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background-color: var(--gold);
+            color: #090a0c;
+        }
+
+        /* სურათების სტილიზებული ჩარჩო */
+        .cinema-frame {
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 10px;
+            background: var(--bg-panel);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            transition: transform 0.4s ease;
+        }
+
+        .cinema-frame:hover {
+            transform: scale(1.02);
+        }
+
+        /* ვერტიკალური ქრონოლოგია (Timeline) */
+        .timeline-item {
+            border-left: 2px solid var(--gold);
+            padding-left: 1.8rem;
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border-radius: 50%;
+            left: -8px;
+            top: 5px;
+            box-shadow: 0 0 12px var(--gold);
+        }
+
+        /* მსახიობების ქარდები */
+        .cast-card {
+            background: linear-gradient(145deg, #14161b, #0d0e11);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 2px solid var(--gold);
+            transition: all 0.35s ease;
+        }
+
+        .cast-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.12);
+        }
+
+        /* Modal ფანჯარა */
+        .modal-content {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--gold);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ნავბარი -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand text-gold fw-bold" href="#">
+                <i class="bi bi-camera-reels me-2"></i>LEONE • 1984
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item"><a class="nav-link" href="#story">The Legacy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#timeline">Chronology</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cast">Cast</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- მთავარი სრულეკრანიანი ფოტო-ქავერი -->
+    <header class="hero-cover">
+        <div class="container d-flex justify-content-center">
+            <div class="viewfinder-box">
+                <p class="text-gold text-uppercase mb-2" style="letter-spacing: 5px; font-size: 0.85rem;">
+                    A Sergio Leone Film • Music by Ennio Morricone
+                </p>
+                <h1 class="hero-title text-light mb-3">
+                    Once Upon a Time <br><span class="text-gold">in America</span>
+                </h1>
+                <p class="editorial-text text-light opacity-75 mb-4 mx-auto" style="max-width: 620px;">
+                    "As boys, they said they would die for each other. As men, they did."
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="#story" class="btn btn-gold px-4 py-2">Discover Story</a>
+                    <button type="button" class="btn btn-outline-gold px-4 py-2" data-bs-toggle="modal" data-bs-target="#triviaModal">
+                        <i class="bi bi-info-circle me-1"></i> Film Trivia
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- მთავარი კონტენტი -->
+    <main class="container py-5">
+
+        <!-- სექცია 1: ფილმის ისტორია + მე-2 ფოტო -->
+        <section id="story" class="row align-items-center g-5 my-4">
+            <div class="col-lg-6">
+                <span class="text-gold text-uppercase small" style="letter-spacing: 3px;">Cinema History</span>
+                <h2 class="display-6 text-light mt-1 mb-4">An Operatic Tale of Greed & Nostalgia</h2>
+                <p class="editorial-text text-secondary">
+                    <strong class="text-light">Once Upon a Time in America</strong> (<em>C'era una volta in America</em>) is a 1984 epic crime film based on Harry Grey's novel <em>The Hoods</em>. It chronicles the lives of best friends David "Noodles" Aaronson and Maximilian "Max" Bercovicz as they rise from Jewish ghetto youths to prominent New York gangsters.
+                </p>
+                <p class="editorial-text text-secondary">
+                    Marking the final chapter of Sergio Leone's <em>Once Upon a Time Trilogy</em>, the original 229-minute European cut is revered globally as a masterpiece, contrasting sharply with the butchered 139-minute U.S. theatrical release.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="cinema-frame">
+                    <img src="images.film2.jpg" class="img-fluid w-100" alt="Once Upon a Time in America Scene">
+                    <div class="pt-2 px-1 d-flex justify-content-between text-secondary small">
+                        <span>Cinematography: Tonino Delli Colli</span>
+                        <span class="text-gold">1984</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- სექცია 2: სიუჟეტი ქრონოლოგიის სტილში + მე-3 ფოტო -->
+        <section id="timeline" class="row align-items-center g-5 my-5 pt-4">
+            <div class="col-lg-5 order-2 order-lg-1">
+                <div class="cinema-frame">
+                    <img src="images.film3.jpg" class="img-fluid w-100" alt="Noodles and Gang">
+                    <div class="pt-2 px-1 d-flex justify-content-between text-secondary small">
+                        <span>Lower East Side, New York</span>
+                        <span class="text-gold">35mm Film</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7 order-1 order-lg-2">
+                <span class="text-gold text-uppercase small" style="letter-spacing: 3px;">Three Eras</span>
+                <h2 class="display-6 text-light mt-1 mb-4">The Plot Through Time</h2>
+
+                <div class="timeline-item">
+                    <h4 class="text-gold h5">1918 • The Brotherhood Begins</h4>
+                    <p class="text-secondary small mb-0">
+                        Young Noodles leads a street gang in Manhattan. After crossing paths with Max, they blackmail a corrupt police officer, form a tight bond, and enter the lucrative Prohibition bootlegging business.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4 class="text-gold h5">1920s • Love & Tragedy</h4>
+                    <p class="text-secondary small mb-0">
+                        Noodles falls deeply for Deborah, an aspiring dancer who rejects his criminal lifestyle. When rival gangster Bugsy ambushes the crew and kills young Dominic, Noodles retaliates and is sent to prison.
+                    </p>
+                </div>
+
+                <div class="timeline-item mb-0">
+                    <h4 class="text-gold h5">1933 • Betrayal & Escape</h4>
+                    <p class="text-secondary small mb-0">
+                        Hiding in an opium den from syndicate hitmen, Noodles reads a newspaper reporting the deaths of his closest friends—Patsy, Cockeye, and Max—forcing him to vanish from New York forever.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- სექცია 3: მსახიობები -->
+        <section id="cast" class="my-5 pt-5">
+            <div class="text-center mb-5">
+                <span class="text-gold text-uppercase small" style="letter-spacing: 3px;">Starring</span>
+                <h2 class="display-6 text-light mt-1">Iconic Performances</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="cast-card p-4 h-100">
+                        <span class="badge bg-warning text-dark mb-3">Lead Role</span>
+                        <h4 class="h5 text-light">Robert De Niro</h4>
+                        <p class="text-gold small mb-2">David "Noodles" Aaronson</p>
+                        <p class="text-secondary small mb-0">A loyal yet tragic figure haunted by decades of regret and memory.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="cast-card p-4 h-100">
+                        <span class="badge bg-secondary mb-3">Co-Lead</span>
+                        <h4 class="h5 text-light">James Woods</h4>
+                        <p class="text-gold small mb-2">Maximilian "Max" Bercovicz</p>
+                        <p class="text-secondary small mb-0">Charismatic and ruthless, driven by limitless ambition.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="cast-card p-4 h-100">
+                        <span class="badge bg-secondary mb-3">Supporting</span>
+                        <h4 class="h5 text-light">Elizabeth McGovern</h4>
+                        <p class="text-gold small mb-2">Deborah Gelly</p>
+                        <p class="text-secondary small mb-0">Noodles' lifelong obsession who chooses ambition over love.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="cast-card p-4 h-100">
+                        <span class="badge bg-secondary mb-3">Supporting</span>
+                        <h4 class="h5 text-light">Joe Pesci</h4>
+                        <p class="text-gold small mb-2">Frankie Minaldi</p>
+                        <p class="text-secondary small mb-0">A calculating mobster bridging the gang to higher syndicates.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ფუტერი -->
+    <footer class="py-4 border-top border-secondary border-opacity-25 text-center text-secondary">
+        <div class="container">
+            <p class="cinzel text-gold mb-1">Once Upon a Time in America</p>
+            <small>Crafted with Bootstrap 5 • Cinema Tribute Project</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Modal (ამომხტარი ფანჯარა ღილაკზე დაჭერისას) -->
+    <div class="modal fade" id="triviaModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-light">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-gold cinzel">Did You Know?</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body editorial-text">
+                    <p>• Ennio Morricone composed most of the score <strong>before</strong> filming even began, so Sergio Leone could play the music on set to inspire the actors.</p>
+                    <p class="mb-0">• At the 1984 Cannes Film Festival, the film received a legendary <strong>15-minute standing ovation</strong>.</p>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-gold btn-sm px-3" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
